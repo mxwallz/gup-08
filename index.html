@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!--
+    D100 VSL TEMPLATE — Ground Up Agency
+    PROSPECT: Newline AI / Kevin Small
+    NICHE: B2B SaaS / lending automation for community banks and credit unions
+    UNIT: institutional clients (banks, credit unions)
+    AUDIT DATE: April 2026
+    TODO: Replace {{LOOM_ID}}, {{CALENDLY_URL}}, {{EMAIL}} before sending
+  -->
+  <title>Newline AI — Ground Up Agency</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:         #0b1120;
+      --surface:    #111d2e;
+      --surface2:   #1a2b3d;
+      --border:     #243549;
+      --text:       #e4eaf2;
+      --text-dim:   #8b9bb5;
+      --accent:     #0EA5E9;
+      --accent-dim: #0284C7;
+      --accent-glow: rgba(14,165,233,.15);
+      --green:      #34d399;
+      --red:        #f87171;
+      --yellow:     #fbbf24;
+      --blue:       #38bdf8;
+      --green-bg:   rgba(52,211,153,.08);
+      --red-bg:     rgba(248,113,113,.08);
+      --yellow-bg:  rgba(251,191,36,.08);
+      --blue-bg:    rgba(56,189,248,.08);
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    .deck {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      transition: transform 0.55s cubic-bezier(0.77, 0, 0.175, 1);
+      background: var(--bg);
+    }
+    .slide.surface { background: var(--surface); }
+
+    .slide-body {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 56px 40px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .slide-body.top { justify-content: flex-start; padding-top: 60px; }
+
+    @media (max-width: 640px) {
+      .slide-body { padding: 40px 20px; }
+    }
+
+    .deck-ui {
+      position: fixed;
+      right: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .deck-dots {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 4px;
+    }
+    .deck-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .deck-dot.active {
+      background: var(--accent);
+      transform: scale(1.4);
+    }
+
+    .deck-arrow {
+      width: 34px; height: 34px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      color: var(--text-dim);
+    }
+    .deck-arrow:hover { border-color: var(--accent); color: var(--accent); }
+    .deck-arrow svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .deck-arrow:disabled { opacity: 0.25; cursor: default; }
+    .deck-arrow:disabled:hover { border-color: var(--border); color: var(--text-dim); }
+
+    .slide-counter {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .deck-brand {
+      position: fixed;
+      top: 20px;
+      left: 28px;
+      z-index: 200;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+    .deck-brand span { color: var(--accent); }
+
+    .label {
+      display: block; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 12px;
+      text-align: center;
+    }
+
+    h2.section-title {
+      font-size: clamp(1.3rem, 2.8vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    h2.section-title em { font-style: normal; color: var(--accent); }
+    .section-sub {
+      font-size: 0.95rem;
+      color: var(--text-dim);
+      text-align: center;
+      max-width: 580px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+
+    .btn {
+      display: inline-block; text-decoration: none;
+      border-radius: 8px; font-size: 0.88rem; font-weight: 600;
+      letter-spacing: 0.03em; transition: opacity 0.2s, background 0.2s;
+      padding: 14px 32px;
+    }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-dim); }
+    .btn-surface { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+    .btn-surface:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-ghost { background: transparent; color: rgba(255,255,255,0.7); border: 1px solid var(--border); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent-glow); border: 1px solid rgba(14,165,233,.3);
+      border-radius: 20px; padding: 5px 14px; margin-bottom: 20px;
+      font-size: 0.75rem; font-weight: 600; color: var(--accent);
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .hero-h1 {
+      font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+      font-weight: 800; line-height: 1.1;
+      color: var(--text); max-width: 760px; margin: 0 auto 12px;
+      letter-spacing: -0.03em; text-align: center;
+    }
+    .hero-h1 em { font-style: normal; color: var(--accent); }
+    .hero-sub {
+      font-size: 1rem; color: var(--text-dim);
+      max-width: 520px; line-height: 1.65; margin: 0 auto 24px;
+      text-align: center;
+    }
+    .hero-sub strong { color: var(--text); font-weight: 600; }
+
+    .vsl-embed {
+      position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
+      border-radius: 12px; box-shadow: 0 16px 56px rgba(0,0,0,0.5), 0 0 0 1px var(--border);
+      margin-bottom: 24px;
+    }
+    .vsl-embed iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 12px; }
+    .vsl-placeholder {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: var(--surface2); border-radius: 12px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; cursor: pointer;
+    }
+    .vsl-placeholder:hover .play-btn { transform: scale(1.06); }
+    .play-btn {
+      width: 72px; height: 72px; background: var(--accent); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 28px rgba(14,165,233,0.45); transition: transform 0.2s;
+    }
+    .play-btn svg { width: 26px; height: 26px; fill: #fff; margin-left: 4px; }
+    .vsl-placeholder p { font-size: 0.75rem; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+    .proof-stats { display: flex; gap: 0; flex-wrap: wrap; margin: 0 0 32px; }
+    .proof-stat {
+      flex: 1; min-width: 120px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 18px 16px; text-align: center;
+    }
+    .proof-stat:first-child { border-radius: 10px 0 0 10px; }
+    .proof-stat:last-child  { border-radius: 0 10px 10px 0; }
+    .proof-stat + .proof-stat { border-left: none; }
+    .proof-stat .num {
+      font-size: 1.8rem; font-weight: 800; color: var(--accent);
+      line-height: 1; margin-bottom: 6px; letter-spacing: -0.03em;
+    }
+    .proof-stat .lbl { font-size: 0.75rem; color: var(--text-dim); line-height: 1.4; }
+
+    .founder-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .founder-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: border-color 0.2s;
+    }
+    .founder-card:hover { border-color: rgba(14,165,233,.4); }
+
+    .founder-banner {
+      width: 100%; aspect-ratio: 16/8; overflow: hidden;
+      background: var(--surface2); position: relative;
+    }
+    .founder-banner img {
+      width: 100%; height: 100%; object-fit: contain; object-position: center; display: block;
+      cursor: zoom-in;
+    }
+    .founder-banner-placeholder {
+      width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em;
+    }
+
+    .founder-card-body { padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+    .founder-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .founder-name { font-size: 1.05rem; font-weight: 700; color: var(--text); line-height: 1.3; }
+    .founder-ig-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.78rem; color: var(--accent); text-decoration: none;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .founder-ig-link:hover { color: var(--blue); }
+    .founder-ig-link svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; }
+
+    .founder-proof {
+      background: var(--surface2); border-radius: 10px; overflow: hidden;
+      min-height: 180px; display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .founder-proof img { width: 100%; height: auto; display: block; max-height: 280px; object-fit: contain; cursor: zoom-in; }
+    .founder-proof-placeholder {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px;
+      font-size: 0.68rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .founder-proof-placeholder svg { opacity: 0.25; }
+
+    .founder-bullets { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .founder-bullets li {
+      display: flex; align-items: flex-start; gap: 8px;
+      font-size: 0.85rem; color: var(--text-dim); line-height: 1.55;
+    }
+    .founder-bullets li::before {
+      content: ''; display: block; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent); flex-shrink: 0; margin-top: 7px;
+    }
+
+    #lightbox {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0,0,0,0.88); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; cursor: zoom-out;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img {
+      max-width: min(92vw, 960px); max-height: 88vh;
+      object-fit: contain; border-radius: 10px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+      pointer-events: none;
+    }
+    #lightbox-close {
+      position: absolute; top: 20px; right: 24px;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,.12); border: none; color: #fff;
+      font-size: 18px; line-height: 1; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #lightbox-close:hover { background: rgba(255,255,255,.22); }
+
+    .del-sub-centered { font-size: 0.9rem; color: var(--text-dim); text-align: center; margin-bottom: 28px; line-height: 1.6; }
+
+    details { margin-bottom: 6px; }
+    summary {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px; cursor: pointer; list-style: none;
+      user-select: none; transition: background 0.15s, border-color 0.15s;
+    }
+    summary:hover { background: rgba(14,165,233,.04); border-color: rgba(14,165,233,.3); }
+    summary::-webkit-details-marker { display: none; }
+    details[open] summary { border-radius: 10px 10px 0 0; border-bottom: 1px solid var(--border); }
+    .sum-left { display: flex; align-items: center; gap: 12px; }
+    .sum-icon {
+      width: 28px; height: 28px; border-radius: 7px; background: var(--accent-glow);
+      border: 1px solid rgba(14,165,233,.25);
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    }
+    .sum-icon svg { width: 13px; height: 13px; stroke: var(--accent); fill: none; stroke-width: 2; }
+    .sum-title { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+    .sum-badge {
+      font-size: 0.68rem; color: var(--accent);
+      background: var(--accent-glow); border: 1px solid rgba(14,165,233,.25);
+      padding: 2px 8px; border-radius: 20px; font-weight: 600; white-space: nowrap;
+    }
+    .chevron { transition: transform 0.25s; }
+    .chevron svg { width: 14px; height: 14px; stroke: var(--text-dim); fill: none; stroke-width: 2; }
+    details[open] .chevron { transform: rotate(180deg); }
+
+    .det-body {
+      background: var(--bg); border: 1px solid var(--border);
+      border-top: none; border-radius: 0 0 10px 10px; padding: 20px 18px;
+    }
+    .det-body p  { font-size: 0.88rem; color: var(--text-dim); line-height: 1.75; margin-bottom: 12px; }
+    .det-body p:last-child { margin-bottom: 0; }
+    .det-body strong { color: var(--text); }
+    .det-body h4 {
+      font-size: 0.68rem; font-weight: 700; color: var(--accent);
+      letter-spacing: 0.06em; text-transform: uppercase; margin: 16px 0 8px;
+      text-align: left;
+    }
+    .det-body h4:first-child { margin-top: 0; }
+    .det-body ul { padding-left: 18px; }
+    .det-body li { font-size: 0.88rem; color: var(--text-dim); line-height: 1.7; margin-bottom: 4px; }
+
+    .email-card {
+      background: var(--surface); border-left: 2px solid var(--accent);
+      border-radius: 0 6px 6px 0; padding: 12px 14px; margin: 8px 0;
+    }
+    .email-card .tag   { font-size: 0.66rem; font-weight: 700; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+    .email-card .subj  { font-size: 0.83rem; font-weight: 600; color: var(--text); margin-bottom: 7px; }
+    .email-card .copy  { font-size: 0.83rem; color: var(--text-dim); line-height: 1.75; white-space: pre-wrap; }
+
+    .ad-card {
+      background: var(--surface); border-top: 2px solid var(--accent);
+      border-radius: 0 0 6px 6px; padding: 12px 14px; margin: 8px 0;
+    }
+    .ad-card .tag   { font-size: 0.66rem; font-weight: 700; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+    .ad-card .title { font-size: 0.88rem; font-weight: 600; color: var(--text); margin-bottom: 7px; }
+    .ad-card .copy  { font-size: 0.83rem; color: var(--text-dim); line-height: 1.75; white-space: pre-wrap; }
+
+    .audit-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 20px 0 32px; }
+    .audit-stat-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 18px 14px; border-left: 3px solid var(--red);
+    }
+    .audit-stat-card .val { font-size: 1.8rem; font-weight: 800; color: var(--red); line-height: 1; margin-bottom: 7px; letter-spacing: -0.03em; }
+    .audit-stat-card .desc { font-size: 0.8rem; color: var(--text-dim); line-height: 1.5; }
+
+    .audit-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 28px; border-radius: 8px; overflow: hidden; }
+    .audit-table th {
+      background: var(--surface2); color: var(--text-dim); text-align: left;
+      padding: 10px 14px; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .audit-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .audit-table tr:last-child td { border-bottom: none; }
+    .audit-table tr:hover td { background: rgba(14,165,233,.03); }
+    .s-none    { color: var(--red);    font-weight: 700; }
+    .s-ok      { color: var(--green);  font-weight: 700; }
+    .s-partial { color: var(--yellow); font-weight: 700; }
+
+    .gap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 32px; }
+    .gap-card {
+      border-left: 3px solid var(--red); background: var(--surface);
+      border-radius: 0 8px 8px 0; padding: 14px 12px;
+    }
+    .gap-card h4 { font-size: 0.86rem; font-weight: 700; color: var(--text); margin-bottom: 6px; text-align: left; }
+    .gap-card p  { font-size: 0.83rem; color: var(--text-dim); line-height: 1.65; }
+
+    .pricing-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 24px 0; }
+    .pricing-table th {
+      background: var(--surface2); text-align: left; padding: 10px 14px;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--text-dim); border-bottom: 1px solid var(--border);
+    }
+    .pricing-table td { padding: 13px 14px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.6; }
+    .pricing-table tr:last-child td { border-bottom: none; }
+    .pricing-table tr:hover td { background: rgba(14,165,233,.03); }
+    .price-val { font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+    .guarantee-box {
+      background: var(--bg); border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0; padding: 24px 22px; margin-top: 20px;
+    }
+    .guarantee-box h3 {
+      font-size: 1.1rem; font-weight: 700; color: var(--text);
+      margin-bottom: 10px; line-height: 1.3; text-align: left;
+    }
+    .guarantee-box p { font-size: 0.88rem; color: var(--text-dim); line-height: 1.75; margin-bottom: 8px; }
+    .guarantee-box p:last-child { margin-bottom: 0; }
+
+    .cta-h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2.4rem); font-weight: 800;
+      color: var(--text); line-height: 1.15; margin-bottom: 12px;
+      letter-spacing: -0.02em; text-align: center;
+    }
+    .cta-h2 em { font-style: normal; color: var(--accent); }
+    .cta-sub { font-size: 1rem; color: var(--text-dim); line-height: 1.7; max-width: 480px; margin: 0 auto 28px; text-align: center; }
+    .cta-note { font-size: 0.8rem; color: var(--text-dim); margin-top: 14px; text-align: center; }
+    .cta-note a { color: var(--accent); text-decoration: none; }
+    .cta-note a:hover { text-decoration: underline; }
+
+    .cta-footer { margin-top: 40px; text-align: center; font-size: 0.78rem; color: var(--text-dim); border-top: 1px solid var(--border); padding-top: 20px; }
+    .cta-footer strong { color: var(--text); }
+    .cta-footer a { color: var(--accent); text-decoration: none; }
+
+    .deck-ui-title {
+      font-size: 9px; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--text-dim);
+      text-align: right; margin-bottom: 8px; white-space: nowrap;
+    }
+    .deck-dot-row {
+      display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+    }
+    .deck-dot-lbl {
+      font-size: 10px; color: var(--text-dim); white-space: nowrap;
+      text-align: right; line-height: 1;
+      max-width: 0; overflow: hidden; opacity: 0;
+      transition: max-width .25s ease, opacity .2s ease;
+    }
+    .deck-ui:hover .deck-dot-lbl { max-width: 140px; opacity: 1; }
+    .deck-dot-row.toc-active .deck-dot-lbl { max-width: 140px; opacity: 1; color: var(--accent); }
+
+    #next-hint-btn {
+      position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+      width: 52px; height: 52px;
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: border-color .2s, background .2s, box-shadow .2s;
+      color: var(--text-dim); z-index: 150;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      animation: bounceHint 2.5s ease-in-out 1.5s 3;
+    }
+    #next-hint-btn:hover {
+      border-color: var(--accent); color: var(--accent);
+      background: var(--accent-glow); box-shadow: 0 4px 24px rgba(14,165,233,0.2);
+    }
+    #next-hint-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2.5; }
+    @keyframes bounceHint {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    .hero-proof-strip {
+      display: flex; justify-content: center; flex-wrap: wrap;
+      margin-top: 22px; gap: 0;
+    }
+    .hero-proof-item {
+      padding: 10px 18px; border: 1px solid var(--border);
+      text-align: center; background: var(--surface);
+    }
+    .hero-proof-item:first-child { border-radius: 8px 0 0 8px; }
+    .hero-proof-item:last-child  { border-radius: 0 8px 8px 0; }
+    .hero-proof-item + .hero-proof-item { border-left: none; }
+    .hero-proof-num { font-size: 1.25rem; font-weight: 800; color: var(--accent); letter-spacing: -.02em; line-height: 1; }
+    .hero-proof-lbl { font-size: 0.68rem; color: var(--text-dim); margin-top: 4px; line-height: 1.3; }
+
+    @media (max-width: 640px) {
+      .deck-ui {
+        position: fixed;
+        right: 0; left: 0; top: auto; bottom: 0;
+        transform: none;
+        flex-direction: row; justify-content: center; align-items: center;
+        background: var(--surface) !important;
+        border-top: 1px solid var(--border);
+        box-shadow: 0 -4px 24px rgba(0,0,0,0.5);
+        padding: 10px 20px; gap: 16px; width: 100%;
+        height: 58px;
+        z-index: 200;
+      }
+      .deck-ui-title { display: none; }
+      .deck-dots { flex-direction: row; gap: 10px; margin-bottom: 0; }
+      .deck-dot { width: 8px; height: 8px; }
+      .deck-dot-lbl { display: none; }
+      .slide-counter { font-size: 0.72rem; order: -1; }
+      .deck-arrow { width: 38px; height: 38px; }
+      .slide-body { padding: 56px 18px 80px; }
+      .slide-body.top { padding-top: 56px; }
+      #next-hint-btn { bottom: 70px; }
+      .audit-table, .pricing-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .hero-proof-strip { gap: 8px; }
+      .hero-proof-item { flex: 1; min-width: 80px; border-radius: 8px !important; border: 1px solid var(--border) !important; padding: 8px 10px; }
+      .hero-proof-num { font-size: 1.05rem; }
+      .hero-proof-lbl { font-size: 0.62rem; }
+      .proof-stats { gap: 8px; }
+      .proof-stat { flex: 1 1 40%; border-radius: 8px !important; border: 1px solid var(--border) !important; }
+      .proof-stat + .proof-stat { border-left: 1px solid var(--border) !important; }
+      .gap-grid { grid-template-columns: 1fr; }
+      .founder-grid { grid-template-columns: 1fr; }
+      nav[style*="inline-block"] { display: block !important; text-align: center; }
+      .hero-h1 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="deck-brand">Ground Up <span>Agency</span></div>
+
+<div class="deck-ui">
+  <p class="deck-ui-title">Contents</p>
+  <div class="deck-dots" id="deck-dots"></div>
+  <div class="slide-counter" id="slide-counter">1 / 6</div>
+  <button class="deck-arrow" id="btn-prev" onclick="prevSlide()" title="Previous">
+    <svg viewBox="0 0 24 24"><polyline points="18,15 12,9 6,15"/></svg>
+  </button>
+  <button class="deck-arrow" id="btn-next" onclick="nextSlide()" title="Next">
+    <svg viewBox="0 0 24 24"><polyline points="6,9 12,15 18,9"/></svg>
+  </button>
+</div>
+
+
+<div class="deck" id="deck">
+
+  <!-- SLIDE 1: HERO -->
+  <div class="slide surface" id="slide-0">
+    <div class="slide-body" style="text-align:center;">
+      <div style="display:flex;justify-content:center;margin-bottom:20px;">
+        <span class="hero-eyebrow">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          Custom Growth Package
+        </span>
+      </div>
+      <h1 class="hero-h1">
+        10-15 new bank and credit union clients for <em>Newline AI</em>. Guaranteed.
+      </h1>
+      <p class="hero-sub">
+        <strong>90 days or we work for free.</strong> Every asset we build stays with you.
+      </p>
+
+      <div class="vsl-embed" style="margin-bottom:24px;">
+        <div class="vsl-placeholder" id="vsl-placeholder" onclick="loadVSL()">
+          <div class="play-btn">
+            <svg viewBox="0 0 24 24" style="fill:#fff;stroke:none;"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+          <p>Click to play</p>
+        </div>
+        <iframe id="vsl-iframe" src="" style="display:none;" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      </div>
+
+      <div class="hero-btns">
+        <a href="#" onclick="goToSlide(5);return false;" class="btn btn-accent">Book a Call</a>
+      </div>
+
+      <div class="hero-proof-strip">
+        <div class="hero-proof-item">
+          <div class="hero-proof-num">$1M+</div>
+          <div class="hero-proof-lbl">generated for clients across verticals</div>
+        </div>
+        <div class="hero-proof-item">
+          <div class="hero-proof-num">3 yrs</div>
+          <div class="hero-proof-lbl">at Meta on Newsfeed infrastructure</div>
+        </div>
+        <div class="hero-proof-item">
+          <div class="hero-proof-num">4M+</div>
+          <div class="hero-proof-lbl">total followers across client base</div>
+        </div>
+      </div>
+
+      <nav style="margin-top:28px;border-top:1px solid var(--border);padding-top:20px;display:inline-block;text-align:left;">
+        <p style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);margin-bottom:14px;">Table of Contents</p>
+        <ol style="list-style:none;display:flex;flex-direction:column;gap:9px;">
+          <li style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:9px;color:rgba(255,255,255,0.2);font-variant-numeric:tabular-nums;min-width:16px;">01</span>
+            <a href="#" onclick="goToSlide(1);return false;" style="font-size:13px;color:var(--text-dim);text-decoration:none;transition:color .15s;" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--text-dim)'">Proof and Results</a>
+          </li>
+          <li style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:9px;color:rgba(255,255,255,0.2);font-variant-numeric:tabular-nums;min-width:16px;">02</span>
+            <a href="#" onclick="goToSlide(2);return false;" style="font-size:13px;color:var(--text-dim);text-decoration:none;transition:color .15s;" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--text-dim)'">What We Already Built You</a>
+          </li>
+          <li style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:9px;color:rgba(255,255,255,0.2);font-variant-numeric:tabular-nums;min-width:16px;">03</span>
+            <a href="#" onclick="goToSlide(3);return false;" style="font-size:13px;color:var(--text-dim);text-decoration:none;transition:color .15s;" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--text-dim)'">Your Audit</a>
+          </li>
+          <li style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:9px;color:rgba(255,255,255,0.2);font-variant-numeric:tabular-nums;min-width:16px;">04</span>
+            <a href="#" onclick="goToSlide(4);return false;" style="font-size:13px;color:var(--text-dim);text-decoration:none;transition:color .15s;" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--text-dim)'">The Offer</a>
+          </li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+
+  <!-- SLIDE 2: SOCIAL PROOF -->
+  <div class="slide" id="slide-1">
+    <div class="slide-body top">
+      <span class="label">Results From Real Businesses</span>
+      <h2 class="section-title">Not case studies. <em>Actual clients, actual numbers.</em></h2>
+      <p class="section-sub">Built in the most competitive direct response environment there is. Applied here.</p>
+
+      <div class="proof-stats">
+        <div class="proof-stat">
+          <div class="num">$1M+</div>
+          <div class="lbl">Generated for clients and B2C businesses online</div>
+        </div>
+        <div class="proof-stat">
+          <div class="num">$40K</div>
+          <div class="lbl">Cash collected in 72 hours for one client</div>
+        </div>
+        <div class="proof-stat">
+          <div class="num">+45%</div>
+          <div class="lbl">Revenue increase in under 60 days for a health clinic client</div>
+        </div>
+        <div class="proof-stat">
+          <div class="num">3 yrs</div>
+          <div class="lbl">At Meta on Newsfeed and content ranking infrastructure</div>
+        </div>
+      </div>
+
+      <div class="founder-grid">
+
+        <div class="founder-card">
+          <div class="founder-banner">
+            <img src="https://mxwallz.github.io/d100-pages/assets/ben_profile.png" alt="Benjamin Seda" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="founder-banner-placeholder" style="display:none">Benjamin Seda</div>
+          </div>
+          <div class="founder-card-body">
+            <div class="founder-header">
+              <div class="founder-name">Benjamin Seda</div>
+            </div>
+            <div class="founder-proof">
+              <img src="https://mxwallz.github.io/d100-pages/assets/benji_proof.png" alt="Results" onerror="this.parentElement.innerHTML='<div class=\'founder-proof-placeholder\'><svg width=\'26\' height=\'26\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.5\'><rect x=\'3\' y=\'3\' width=\'18\' height=\'18\' rx=\'2\'/></svg>Proof screenshot</div>'" />
+            </div>
+            <ul class="founder-bullets">
+              <li>Attributed $100K+ in generated revenue</li>
+              <li>Content series planned and executed end-to-end</li>
+              <li>Funnel development and sales ops buildout</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="founder-card">
+          <div class="founder-banner">
+            <div class="founder-banner-placeholder">Kalos Health</div>
+          </div>
+          <div class="founder-card-body">
+            <div class="founder-header">
+              <div class="founder-name">Kalos Health</div>
+            </div>
+            <div class="founder-proof">
+              <div class="founder-proof-placeholder">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                Proof screenshot
+              </div>
+            </div>
+            <ul class="founder-bullets">
+              <li>45% revenue increase in under 60 days</li>
+              <li>Paid acquisition system built from zero</li>
+              <li>Google Search and compliant Instagram campaigns</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="founder-card">
+          <div class="founder-banner">
+            <img src="https://mxwallz.github.io/d100-pages/assets/ivy_brothers_profile.png" alt="Ivy Brothers" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="founder-banner-placeholder" style="display:none">Ivy Brothers</div>
+          </div>
+          <div class="founder-card-body">
+            <div class="founder-header">
+              <div class="founder-name">Ivy Brothers</div>
+            </div>
+            <div class="founder-proof">
+              <img src="https://mxwallz.github.io/d100-pages/assets/ivy_brothers_proof.png" alt="Results" onerror="this.parentElement.innerHTML='<div class=\'founder-proof-placeholder\'><svg width=\'26\' height=\'26\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.5\'><rect x=\'3\' y=\'3\' width=\'18\' height=\'18\' rx=\'2\'/></svg>Proof screenshot</div>'" />
+            </div>
+            <ul class="founder-bullets">
+              <li>Added $60K in revenue in the first month</li>
+              <li>Marketing and funnel development from the ground up</li>
+              <li>Sales ops and backend buildout</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="founder-card">
+          <div class="founder-banner">
+            <div class="founder-banner-placeholder">Jack Ormonroyd</div>
+          </div>
+          <div class="founder-card-body">
+            <div class="founder-header">
+              <div class="founder-name">Jack Ormonroyd</div>
+            </div>
+            <div class="founder-proof">
+              <div class="founder-proof-placeholder">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                Proof screenshot
+              </div>
+            </div>
+            <ul class="founder-bullets">
+              <li>$40K cash collected in 72 hours</li>
+              <li>30+ booked calls from a single webinar launch</li>
+              <li>42% webinar show rate</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- SLIDE 3: DELIVERABLES -->
+  <div class="slide surface" id="slide-2">
+    <div class="slide-body top">
+      <span class="label">Done-For-You Deliverables</span>
+      <h2 class="section-title">Built for <em>Newline AI</em>. Not a template.</h2>
+      <p class="del-sub-centered">Expand each section to review the actual assets. Ready to use.</p>
+
+      <!-- BROADCAST EMAIL SEQUENCE -->
+      <details>
+        <summary>
+          <div class="sum-left">
+            <div class="sum-icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+            </div>
+            <span class="sum-title">Broadcast Email Sequence</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="sum-badge">5 Emails</span>
+            <div class="chevron"><svg viewBox="0 0 24 24"><polyline points="6,9 12,15 18,9"/></svg></div>
+          </div>
+        </summary>
+        <div class="det-body">
+          <p>Five broadcast emails for community bank and credit union executives who have been in contact with Newline but have not yet moved forward. Written in Kevin Small's voice. One idea per email. One CTA only.</p>
+
+          <h4>Email 1: The Problem (Send Day 0)</h4>
+          <div class="email-card">
+            <div class="tag">Broadcast: Send Day 0</div>
+            <div class="subj">Subject: Your team is asking the same question all day. Where is that application?</div>
+            <div class="copy">This is a common theme we hear from lending teams at community banks and credit unions.
+
+Not bad underwriting. Not bad borrowers. Just a process that was never built to answer that question quickly.
+
+Loan officers chasing status updates. Managers pulling reports manually. Hours spent on progress checks that should take seconds.
+
+Newline AI gives your entire team a connected view of every application in real time. No more manual follow-up. No more bottlenecks that slow your cycle time and frustrate the people doing the work.
+
+Minutes instead of hours. More loans closed with the same headcount.
+
+If this sounds like your lending floor right now, we should talk.
+
+[Schedule a walkthrough]
+
+Kevin Small
+Newline AI</div>
+          </div>
+
+          <h4>Email 2: The Cost (Send Day 3)</h4>
+          <div class="email-card">
+            <div class="tag">Broadcast: Send Day 3</div>
+            <div class="subj">Subject: Growing your loan portfolio without growing your team.</div>
+            <div class="copy">Every credit union and community bank we talk to is dealing with the same constraint.
+
+The loan volume is there. The demand is there. The team is stretched thin.
+
+Hiring is slow. Training takes months. And adding headcount for every growth initiative is not a sustainable model.
+
+Newline AI was built for exactly this. AI-driven decisioning handles the processing work. Your staff handles the relationships. Your loan cycle time drops. Your pull-through improves.
+
+We built this from inside the lending industry. We know what your team deals with every day.
+
+[Book a 20-minute walkthrough]
+
+Kevin Small
+Newline AI</div>
+          </div>
+
+          <h4>Email 3: The Credibility Drop (Send Day 7)</h4>
+          <div class="email-card">
+            <div class="tag">Broadcast: Send Day 7</div>
+            <div class="subj">Subject: Fifth Third Bank built their embedded finance platform on this infrastructure.</div>
+            <div class="copy">When Fifth Third needed an API-first embedded lending platform, they chose Newline.
+
+Stripe selected it to expand their embedded financial services. Trustly runs on it.
+
+These institutions evaluate technology carefully. They chose Newline because the underwriting logic is sound, the decisioning is fast, and the implementation does not require an 18-month project.
+
+The same platform is available to community banks and credit unions right now.
+
+[Book a walkthrough]
+
+Kevin Small
+Newline AI</div>
+          </div>
+
+          <h4>Email 4: The Compliance Angle (Send Day 10)</h4>
+          <div class="email-card">
+            <div class="tag">Broadcast: Send Day 10</div>
+            <div class="subj">Subject: Explainable decisions. Every time.</div>
+            <div class="copy">One thing we hear consistently from compliance officers at community banks: the concern is not just speed. It is defensibility.
+
+A fast decision that cannot be explained creates its own risk. Disparate treatment concerns. Inconsistent application of underwriting criteria. Decisions your team cannot document if a regulator asks.
+
+Newline AI applies your underwriting criteria consistently to every application. Every decision is documented. Every notice and disclosure delivered automatically. The process is aligned and explainable from the first application to the last.
+
+Speed that your compliance team can stand behind.
+
+[Schedule a demo]
+
+Kevin Small
+Newline AI</div>
+          </div>
+
+          <h4>Email 5: The Close (Send Day 14)</h4>
+          <div class="email-card">
+            <div class="tag">Broadcast: Send Day 14</div>
+            <div class="subj">Subject: This is the last one.</div>
+            <div class="copy">The institutions that moved first on digital lending infrastructure are already seeing it in their loan volume and retention numbers. The ones still evaluating are watching that gap grow.
+
+The platform is live. Implementations take weeks, not months. And if it does not generate measurable improvement in your lending operation within 60 days, we will work with you until it does.
+
+One conversation is all it takes to know if this makes sense for your team.
+
+[Book a final walkthrough]
+
+Kevin Small
+Newline AI</div>
+          </div>
+        </div>
+      </details>
+
+      <!-- AD SCRIPTS -->
+      <details>
+        <summary>
+          <div class="sum-left">
+            <div class="sum-icon">
+              <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <span class="sum-title">Paid Ad Scripts</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="sum-badge">4 Scripts</span>
+            <div class="chevron"><svg viewBox="0 0 24 24"><polyline points="6,9 12,15 18,9"/></svg></div>
+          </div>
+        </summary>
+        <div class="det-body">
+          <p>Four cold-traffic scripts for LinkedIn and Google Search. Each targets a different entry point for community bank and credit union executives. Written to convert buyers who are not actively searching for a new vendor but have the problem.</p>
+
+          <div class="ad-card">
+            <div class="tag">Ad 1: Problem Hook — LinkedIn</div>
+            <div class="title">Your loan officers are not loan officers today. They are application trackers.</div>
+            <div class="copy">Half their day goes to status updates. Where is this application? Why did this one stall? What is the hold-up on the manual verification queue?
+
+That is not a people problem. That is a process problem.
+
+Newline AI gives your team a connected, real-time view of every application in the pipeline. Automated decisioning. Automated verification. Automated disclosures.
+
+Your loan officers spend their time closing loans. Not chasing them.
+
+Minutes instead of hours. AI instead of headcount.
+
+[CTA: Book a 20-Minute Walkthrough]</div>
+          </div>
+
+          <div class="ad-card">
+            <div class="tag">Ad 2: Dream State — LinkedIn</div>
+            <div class="title">What if your credit union could approve a personal loan in under 5 minutes. Without adding a single person to your team.</div>
+            <div class="copy">That is not a future-state goal. It is what institutions running Newline AI are doing right now.
+
+Document recognition processes the application. AI underwriting applies your criteria instantly. Decisions are consistent, documented, and defensible.
+
+Your staff focuses on relationships. The platform handles the processing.
+
+Loan volume grows. Cycle time drops. Pull-through improves. Headcount stays flat.
+
+This is what lending looks like when the technology finally works for the institution, not against it.
+
+[CTA: See It In Action]</div>
+          </div>
+
+          <div class="ad-card">
+            <div class="tag">Ad 3: Authority — LinkedIn and Google</div>
+            <div class="title">Fifth Third Bank built their embedded finance division on this infrastructure. Stripe uses it. Trustly runs on it.</div>
+            <div class="copy">The same platform is available to your community bank or credit union.
+
+Newline AI is not a startup selling a vision. It is a 10-year-old lending technology company with institutional-grade infrastructure, built from inside the lending industry.
+
+AI-driven decisioning. Real-time application tracking. KYC/AML verification. Automated disclosures. Online closing.
+
+If Fifth Third trusted this platform to power their fastest-growing commercial payments segment, your lending team is worth 20 minutes to find out why.
+
+[CTA: Book a Walkthrough]</div>
+          </div>
+
+          <div class="ad-card">
+            <div class="tag">Ad 4: Pattern Interrupt — Google Search</div>
+            <div class="title">Loan Decisions in Minutes, Not Days</div>
+            <div class="copy">Most lending software was built for large banks. Newline AI was built for community banks and credit unions that want enterprise-grade decisioning without enterprise-grade complexity or price.
+
+Automated underwriting. Frictionless borrower experience. Explainable, policy-aligned decisions your compliance team can stand behind.
+
+Implementations take weeks. Results show up in your cycle time and pull-through immediately.
+
+[CTA: See the Platform]</div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+
+  <!-- SLIDE 4: AUDIT -->
+  <div class="slide" id="slide-3">
+    <div class="slide-body top">
+      <span class="label">Channel Audit</span>
+      <h2 class="section-title">Where <em>Newline AI</em> is leaving institutional clients on the table.</h2>
+      <p class="section-sub">A 10-year-old company with a Fifth Third partnership and zero paid acquisition. Every new client today is a referral or a cold sales conversation. That is the constraint.</p>
+
+      <div class="audit-stats">
+        <div class="audit-stat-card">
+          <div class="val">$0</div>
+          <div class="desc">Paid acquisition detected. No LinkedIn ads, no Google ads. Every client comes through direct sales or referrals.</div>
+        </div>
+        <div class="audit-stat-card">
+          <div class="val">0</div>
+          <div class="desc">Content pieces published. No blog, no YouTube, no case studies. Invisible to buyers who are evaluating vendors online.</div>
+        </div>
+        <div class="audit-stat-card">
+          <div class="val">15/100</div>
+          <div class="desc">Overall channel score across paid, organic, founder distribution, email, and positioning.</div>
+        </div>
+      </div>
+
+      <table class="audit-table">
+        <thead>
+          <tr><th>Channel</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>LinkedIn Paid Acquisition</td><td class="s-none">None detected</td></tr>
+          <tr><td>Google Search Paid Acquisition</td><td class="s-none">None detected</td></tr>
+          <tr><td>Organic Content (blog, articles)</td><td class="s-none">None</td></tr>
+          <tr><td>YouTube / Video</td><td class="s-none">No channel found</td></tr>
+          <tr><td>Founder LinkedIn Distribution</td><td class="s-none">No posts identified</td></tr>
+          <tr><td>Published Case Studies</td><td class="s-none">None public</td></tr>
+          <tr><td>Lead Magnet or Content Entry Point</td><td class="s-none">None</td></tr>
+          <tr><td>Email Nurture (post-inquiry)</td><td class="s-partial">Unknown, likely minimal</td></tr>
+          <tr><td>Website Messaging</td><td class="s-partial">Clear product, weak market presence</td></tr>
+          <tr><td>Institutional Credibility (Fifth Third)</td><td class="s-ok">Strong</td></tr>
+        </tbody>
+      </table>
+
+      <div class="gap-grid">
+        <div class="gap-card">
+          <h4>Zero Paid Acquisition</h4>
+          <p>No system for generating inbound pipeline at scale. Community bank CLOs and CTOs are reachable on LinkedIn today at $15 to $40 per click. Nobody is running that campaign for Newline.</p>
+        </div>
+        <div class="gap-card">
+          <h4>No Content Marketing</h4>
+          <p>Competitors publish on digital lending, AI underwriting, and compliance regularly. Newline is not in that conversation. Buyers doing vendor research will not find them organically.</p>
+        </div>
+        <div class="gap-card">
+          <h4>Zero Founder Distribution</h4>
+          <p>Kevin Small has 25 years in lending and a Fifth Third partnership. No LinkedIn posts, no speaking appearances, no press coverage with quotes. That story is not being told anywhere.</p>
+        </div>
+        <div class="gap-card">
+          <h4>No Social Proof Published</h4>
+          <p>Community bank executives are conservative buyers. No case studies, no client logos, no ROI data on the website. Every sales conversation starts from zero credibility instead of building on it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- SLIDE 5: OFFER -->
+  <div class="slide surface" id="slide-4">
+    <div class="slide-body top">
+      <span class="label">The Offer</span>
+      <h2 class="section-title">What is included. What it costs. <em>What we guarantee.</em></h2>
+
+      <table class="pricing-table">
+        <colgroup>
+          <col style="width:22%">
+          <col style="width:56%">
+          <col style="width:22%">
+        </colgroup>
+        <thead>
+          <tr><th>Component</th><th>What Is Included</th><th>Price</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Setup (one time)</strong></td>
+            <td>Messaging framework, LinkedIn and Google campaign setup and launch, 4 ad scripts with creative briefs, 5-email broadcast sequence, dedicated demo booking landing page, LinkedIn Insight Tag and Google conversion tracking installed.</td>
+            <td class="price-val">$4,500</td>
+          </tr>
+          <tr>
+            <td><strong>Monthly management</strong></td>
+            <td>Campaign management, weekly creative refresh, landing page optimization, founder LinkedIn content framework (2 posts per week drafted for Kevin's review), monthly performance report.</td>
+            <td class="price-val">$2,500 per month</td>
+          </tr>
+          <tr>
+            <td><strong>Ad spend</strong></td>
+            <td>Paid directly to LinkedIn and Google. Not to us.</td>
+            <td class="price-val">$2,000 to $3,000 per month</td>
+          </tr>
+          <tr>
+            <td><strong>Performance</strong></td>
+            <td>10% of first-year contract value on trackable closed institutional clients. 90-day attribution window from demo booked.</td>
+            <td class="price-val">10% of closed ARR</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="guarantee-box">
+        <h3>10-15 new institutional clients. 90 days. Or we work for free.</h3>
+        <p>If the system does not generate at least $4,500 in trackable new client revenue within 90 days of launch, we keep working at no additional management cost until it does.</p>
+        <p>Every asset we build belongs to Newline AI. You keep the landing pages, the ad scripts, the email sequences, the campaign architecture. Regardless of what happens.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- SLIDE 6: CTA -->
+  <div class="slide" id="slide-5">
+    <div class="slide-body" style="text-align:center;">
+      <span class="label">Next Step</span>
+      <h2 class="cta-h2">20 minutes. No pitch. <em>No commitment.</em></h2>
+      <p class="cta-sub">Ask anything. We will tell you straight whether this makes sense for Newline AI right now.</p>
+      <a href="{{CALENDLY_URL}}" target="_blank" class="btn btn-accent" style="font-size:1rem;padding:16px 40px;">Book a 20-Minute Call</a>
+      <p class="cta-note">Or email: <a href="mailto:{{EMAIL}}">{{EMAIL}}</a></p>
+
+      <div class="cta-footer">
+        <p><strong>Marco Garcia</strong> &nbsp;&bull;&nbsp; Ground Up Agency &nbsp;&bull;&nbsp; <a href="mailto:{{EMAIL}}">{{EMAIL}}</a></p>
+        <p style="margin-top:5px;color:#4a5568;">Built specifically for Newline AI.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<button id="next-hint-btn" onclick="nextSlide()" title="Next slide">
+  <svg viewBox="0 0 24 24"><polyline points="6,9 12,15 18,9"/></svg>
+</button>
+
+<div id="lightbox" onclick="closeLightbox()">
+  <button id="lightbox-close" onclick="closeLightbox()">&#x2715;</button>
+  <img id="lightbox-img" src="" alt="" />
+</div>
+
+<script>
+  const LOOM_ID = '{{LOOM_ID}}';
+  const SLIDE_LABELS = ['Intro', 'Proof and Results', 'What We Already Built You', 'Your Audit', 'The Offer', 'Book a Call'];
+
+  let current = 0;
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+
+  const dotsContainer = document.getElementById('deck-dots');
+  slides.forEach((_, i) => {
+    const row = document.createElement('div');
+    row.className = 'deck-dot-row' + (i === 0 ? ' toc-active' : '');
+    row.dataset.index = i;
+
+    const lbl = document.createElement('span');
+    lbl.className = 'deck-dot-lbl';
+    lbl.textContent = SLIDE_LABELS[i] || '';
+
+    const dot = document.createElement('div');
+    dot.className = 'deck-dot' + (i === 0 ? ' active' : '');
+    dot.title = SLIDE_LABELS[i] || '';
+    dot.onclick = () => goToSlide(i);
+
+    row.appendChild(lbl);
+    row.appendChild(dot);
+    dotsContainer.appendChild(row);
+  });
+
+  function updateUI() {
+    slides.forEach((slide, i) => {
+      slide.style.transform = i < current ? 'translateY(-100%)' :
+                              i > current ? 'translateY(100%)' :
+                              'translateY(0)';
+    });
+    document.querySelectorAll('.deck-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+    document.querySelectorAll('.deck-dot-row').forEach((r, i) => r.classList.toggle('toc-active', i === current));
+    document.getElementById('slide-counter').textContent = (current + 1) + ' / ' + total;
+    document.getElementById('btn-prev').disabled = current === 0;
+    document.getElementById('btn-next').disabled = current === total - 1;
+    const nhb = document.getElementById('next-hint-btn');
+    if (nhb) nhb.style.display = current === total - 1 ? 'none' : 'flex';
+  }
+
+  function goToSlide(n) { if (n < 0 || n >= total) return; current = n; updateUI(); }
+  function nextSlide() { goToSlide(current + 1); }
+  function prevSlide() { goToSlide(current - 1); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); nextSlide(); }
+    if (e.key === 'ArrowUp'   || e.key === 'ArrowLeft')  { e.preventDefault(); prevSlide(); }
+  });
+
+  function loadVSL() {
+    if (!LOOM_ID || LOOM_ID === '{{LOOM_ID}}') { alert('Add your Loom video ID to activate the video.'); return; }
+    document.getElementById('vsl-placeholder').style.display = 'none';
+    const iframe = document.getElementById('vsl-iframe');
+    iframe.src = 'https://www.loom.com/embed/' + LOOM_ID + '?autoplay=1&hide_owner=true&hide_share=true&hide_title=true';
+    iframe.style.cssText = 'display:block;position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:12px;';
+  }
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+
+  document.querySelectorAll('.founder-banner img, .founder-proof img').forEach(img => {
+    img.addEventListener('click', e => {
+      e.stopPropagation();
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.classList.add('open');
+    });
+  });
+
+  function closeLightbox() { lightbox.classList.remove('open'); lightboxImg.src = ''; }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  updateUI();
+</script>
+
+</body>
+</html>
